@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leak Cost Calculator — Beaverton TVWD Rates</title>
+    <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Source Sans 3',sans-serif;font-size:15px;color:#1a2b22;background:transparent;padding:16px}
+    label{display:block;font-weight:600;font-size:.88rem;color:#1a2b22;margin-bottom:5px;margin-top:16px}
+    label:first-of-type{margin-top:0}
+    select,input{width:100%;border:1px solid #c8d8cc;border-radius:6px;padding:10px 12px;font-size:.95rem;font-family:inherit;background:#fafafa;color:#1a2b22;min-height:40px}
+    select:focus,input:focus{outline:2px solid #2D5A3D;border-color:#2D5A3D}
+    .preset-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .preset-btn{background:#1E3A34;color:#fff;border:none;border-radius:5px;padding:7px 12px;font-size:.78rem;cursor:pointer;min-height:34px}
+    .preset-btn:hover{background:#2D5A3D}
+    .calc-btn{display:block;width:100%;background:#2D5A3D;color:#fff;border:none;border-radius:6px;padding:13px;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:18px;min-height:44px}
+    .calc-btn:hover{background:#1E3A34}
+    .result{display:none;margin-top:20px;padding:16px;background:#EEF4F0;border-radius:8px;border-left:4px solid #2D5A3D}
+    .result .big{font-size:1.35rem;font-weight:700;color:#1E3A34}
+    .result .sub{font-size:.82rem;color:#4a6055;margin-top:4px}
+    .result .row{margin-top:10px;font-size:.88rem;color:#2a3d33}
+    .note{background:#FFF8E1;border-left:3px solid #B5943A;padding:10px 14px;border-radius:0 6px 6px 0;font-size:.82rem;color:#5a4010;margin-top:10px;display:none}
+    .err{color:#dc2626;font-size:.82rem;margin-top:8px;display:none}
+    .footer-link{display:block;text-align:center;font-size:.75rem;color:#6b8070;margin-top:14px;text-decoration:none}
+    .footer-link:hover{color:#2D5A3D}
+    h2{font-size:1rem;font-weight:700;color:#1E3A34;margin-bottom:14px}
+  </style>
+</head>
+<body>
+<script>
+var LCC2={BLOCK1:10.38,BLOCK2:14.79,BLOCK1_BI:28,SEWER:2.41,CCF_GAL:748,DRIPS:15140};
+
+function eCalc(){
+  var errEl=document.getElementById("e-err"),resEl=document.getElementById("e-res");
+  errEl.style.display="none"; resEl.style.display="none";
+  var tp=document.getElementById("e-type").value;
+  var cnt=parseFloat(document.getElementById("e-count").value)||1;
+  if(cnt<1)cnt=1;
+  var win=document.getElementById("e-win").value==="yes";
+  var isSp=(tp==="sprinkler");
+  var gpd=0;
+  if(tp==="faucet"){
+    var dpm=parseFloat(document.getElementById("e-drips").value)||0;
+    if(dpm<=0){errEl.textContent="Enter drips per minute.";errEl.style.display="block";return;}
+    gpd=(dpm*60*24)/LCC2.DRIPS;
+  } else if(tp==="toilet"){
+    gpd=parseFloat(document.getElementById("e-toiletgpd").value)||480;
+  } else if(tp==="trickle"){
+    var gph=parseFloat(document.getElementById("e-gph").value)||0;
+    if(gph<=0){errEl.textContent="Enter gallons per hour.";errEl.style.display="block";return;}
+    gpd=gph*24;
+  } else {
+    var sgph=parseFloat(document.getElementById("e-spgph").value)||60;
+    gpd=sgph*24;
+  }
+  gpd*=cnt;
+  var pm=gpd*30.44,py=gpd*365,ccfm=pm/LCC2.CCF_GAL,ccfbi=ccfm*2;
+  var wm=ccfm*LCC2.BLOCK1,wbi=wm*2,wy=wm*12;
+  var sewer=ccfm*LCC2.SEWER*12;
+  document.getElementById("e-gpd").textContent=gpd.toFixed(1);
+  document.getElementById("e-mth").textContent=wm.toFixed(2);
+  document.getElementById("e-bi").textContent=wbi.toFixed(2);
+  document.getElementById("e-ann").textContent=wy.toFixed(2);
+  var b2=document.getElementById("e-b2");
+  b2.style.display=ccfbi>LCC2.BLOCK1_BI?"block":"none";
+  var sw=document.getElementById("e-sewer"),ss=document.getElementById("e-sum"),sp=document.getElementById("e-sp");
+  if(isSp){sw.style.display="none";ss.style.display="none";sp.style.display="block";}
+  else if(win){document.getElementById("e-si").textContent=sewer.toFixed(2);sw.style.display="block";ss.style.display="none";sp.style.display="none";}
+  else{sw.style.display="none";ss.style.display="block";sp.style.display="none";}
+  resEl.style.display="block";
+}
+
+function eType(){
+  var v=document.getElementById("e-type").value;
+  document.getElementById("e-frow").style.display=v==="faucet"?"block":"none";
+  document.getElementById("e-trow").style.display=v==="toilet"?"block":"none";
+  document.getElementById("e-trrow").style.display=v==="trickle"?"block":"none";
+  document.getElementById("e-sprow").style.display=v==="sprinkler"?"block":"none";
+}
+
+function eDrip(d){document.getElementById("e-drips").value=d;}
+</script>
+
+<h2>Leak Cost Calculator &mdash; TVWD Beaverton Rates</h2>
+
+<label for="e-type">Leak type</label>
+<select id="e-type" onchange="eType()">
+  <option value="faucet">Dripping faucet</option>
+  <option value="toilet">Running toilet</option>
+  <option value="trickle">Steady trickle</option>
+  <option value="sprinkler">Sprinkler / irrigation</option>
+</select>
+
+<div id="e-frow">
+  <label for="e-drips">Drips per minute</label>
+  <input id="e-drips" type="number" value="60" min="1">
+  <div class="preset-btns">
+    <button class="preset-btn" onclick="eDrip(10)" type="button">Slow (10)</button>
+    <button class="preset-btn" onclick="eDrip(60)" type="button">Steady (60)</button>
+    <button class="preset-btn" onclick="eDrip(120)" type="button">Fast (120)</button>
+  </div>
+</div>
+<div id="e-trow" style="display:none">
+  <label for="e-toiletgpd">Gallons/day (default 480)</label>
+  <input id="e-toiletgpd" type="number" value="480" min="1">
+</div>
+<div id="e-trrow" style="display:none">
+  <label for="e-gph">Gallons per hour</label>
+  <input id="e-gph" type="number" value="1" min="0.1" step="0.1">
+</div>
+<div id="e-sprow" style="display:none">
+  <label for="e-spgph">Gallons per hour (typical 60)</label>
+  <input id="e-spgph" type="number" value="60" min="1">
+</div>
+
+<label for="e-count">Number of leaking fixtures</label>
+<input id="e-count" type="number" value="1" min="1" max="20">
+
+<label for="e-win">November through April?</label>
+<select id="e-win">
+  <option value="no">No (May through October)</option>
+  <option value="yes">Yes (November through April)</option>
+</select>
+
+<div id="e-err" class="err"></div>
+<button class="calc-btn" onclick="eCalc()" type="button">Calculate Cost</button>
+
+<div id="e-res" class="result">
+  <div class="big">$<span id="e-mth">0</span>/month</div>
+  <div class="sub"><span id="e-gpd">0</span> gallons/day &bull; $<span id="e-bi">0</span> on bi-monthly TVWD statement &bull; $<span id="e-ann">0</span>/year</div>
+  <div id="e-b2" class="note">Usage may exceed Block 1 limit (28 CCF bi-monthly). Block 2 rate is $14.79/CCF. Your actual cost could be higher.</div>
+  <div id="e-sewer" class="note" style="display:none">Winter sewer impact (Nov&ndash;Apr): approx. $<span id="e-si">0</span> extra per year via Clean Water Services winter average.</div>
+  <div id="e-sum" class="note" style="display:none">Outside Nov&ndash;Apr: only water cost applies. CWS sewer charge stays at your set winter average.</div>
+  <div id="e-sp" class="note" style="display:none">Outdoor irrigation leaks don&rsquo;t reach the sewer. Only TVWD water cost applies.</div>
+  <div class="row">TVWD Block 1: $10.38/CCF &bull; Rates effective Nov 1, 2025</div>
+</div>
+
+<a href="https://beavertonleakrepairpros.com" class="footer-link" target="_blank" rel="noopener">
+  Powered by Beaverton Leak Repair Experts &mdash; beavertonleakrepairpros.com
+</a>
+</body>
+</html>
