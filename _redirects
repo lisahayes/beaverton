@@ -1,2 +1,23 @@
 # Cloudflare Pages redirects for beavertonleakrepairpros.com
 # No legacy URLs need redirecting. Pages serves /path/ from /path/index.html.
+# 301s for old URLs removed in the rebuild
+/fire-damage/ /services/ 301
+/fire-damage /services/ 301
+/mold-removal /services/ 301
+/mold-removal/ /services/ 301
+/mold-removal/mold-remediation/ /services/ 301
+/mold-removal/mold-remediation /services/ 301
+/services/drain-cleaning/ /services/ 301
+/services/drain-cleaning /services/ 301
+/services/gas-leak-detection-and-repair /services/ 301
+/services/gas-leak-detection-and-repair/ /services/ 301
+/services/water-meter-and-high-bill-leak-detection/ /services/ 301
+/services/water-meter-and-high-bill-leak-detection /services/ 301
+/water-damage /services/ 301
+/water-damage/ /services/ 301
+/water-damage/water-damage-cleanup/ /services/ 301
+/water-damage/water-damage-cleanup /services/ 301
+/water-damage/water-mitigation /services/ 301
+/water-damage/water-mitigation/ /services/ 301
+/water-damage/water-restoration /services/ 301
+/water-damage/water-restoration/ /services/ 301
