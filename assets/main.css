@@ -291,3 +291,5 @@ tr:last-child td{border-bottom:0}
 .area-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem}
 .area-card h3{font-size:1.05rem;margin:0 0 .4rem}
 .area-card p{margin:0;font-size:.95rem}
+.cta-band .cta-hours{display:block;font-size:.85rem;color:var(--on-ink-muted);margin-top:.25rem}
+.footer-hours{font-size:.9rem;color:var(--on-ink-muted);margin-top:.6rem}
