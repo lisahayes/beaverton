@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leak Cost Calculator for Beaverton, OR Water Bills | Embed</title>
+<meta name="description" content="Embeddable leak cost calculator using TVWD rates or your own water rate.">
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="https://beavertonleakrepairpros.com/embed/leak-cost-calculator/"><link rel="stylesheet" href="/assets/main.css?v=20261128"></head>
+<body class="embed-body"><main id="main-content" class="container embed-main">
+<section class="tool-card" aria-labelledby="lc-h"><h2 id="lc-h">What is the leak costing?</h2>
+<div class="field-row">
+  <div class="field"><label for="lc-type">Type of leak</label><select id="lc-type"><option value="faucet">Dripping faucet</option><option value="toilet">Running toilet</option><option value="trickle">Steady trickle from a pipe</option><option value="sprinkler">Sprinkler or irrigation line</option></select></div>
+  <div class="field"><label for="lc-count">How many are leaking?</label><input id="lc-count" type="number" min="1" max="20" step="1" value="1"></div>
+</div>
+<div class="field" id="lc-faucet-row"><label for="lc-drips">Drips per minute</label><input id="lc-drips" type="number" min="1" step="1" value="60"><div class="chip-row"><button class="chip" type="button" data-drips="10">Slow, 10</button><button class="chip" type="button" data-drips="60">Steady, 60</button><button class="chip" type="button" data-drips="120">Fast, 120</button></div></div>
+<div class="field" id="lc-toilet-row"><label for="lc-toilet">Gallons per day</label><input id="lc-toilet" type="number" min="1" step="1" value="200"><span class="hint">A toilet that runs nonstop often wastes 200 gallons a day or more.</span></div>
+<div class="field" id="lc-trickle-row"><label for="lc-trickle">Gallons per hour</label><input id="lc-trickle" type="number" min="0.1" step="0.1" value="1"></div>
+<div class="field" id="lc-sprinkler-row"><label for="lc-sprinkler">Gallons per hour</label><input id="lc-sprinkler" type="number" min="1" step="1" value="30"></div>
+<div class="field-row">
+  <div class="field"><label for="lc-provider">Who bills your water?</label><select id="lc-provider"><option value="tvwd">TVWD (Cedar Hills, Aloha, Cooper Mountain and parts of Beaverton)</option><option value="other">City of Beaverton or another provider</option></select></div>
+  <div class="field" id="lc-rate-row"><label for="lc-rate">Your water rate per CCF</label><input id="lc-rate" type="number" min="0" step="0.01" inputmode="decimal"><span class="hint">Printed on your bill as a charge per CCF (100 cubic feet).</span></div>
+</div>
+<div class="field-row">
+  <div class="field"><label for="lc-winter">Is it November through April?</label><select id="lc-winter"><option value="no">No, May through October</option><option value="yes">Yes, November through April</option></select></div>
+  <div class="field"><label for="lc-sewer">Sewer usage charge per CCF (optional)</label><input id="lc-sewer" type="number" min="0" step="0.01" inputmode="decimal"><span class="hint">From the sewer line of your bill. Leave blank to skip.</span></div>
+</div><button class="btn btn-dark" id="lc-run" type="button">Calculate cost</button>
+<p class="tool-error" id="lc-err" role="alert"></p>
+<div class="tool-result" id="lc-out" aria-live="polite"></div>
+</section><p class="embed-credit">Calculator by <a href="https://beavertonleakrepairpros.com/" target="_blank" rel="noopener">Beaverton Leak Repair Experts</a></p>
+</main><script src="/assets/tools.js?v=20261128" defer></script></body></html>
