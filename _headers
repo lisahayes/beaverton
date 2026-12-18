@@ -13,3 +13,7 @@
 
 /images/*
   Cache-Control: public, max-age=2592000
+
+# Remove only the existing conflicting framing header on the dedicated calculator.
+/embed/leak-cost-calculator/
+  ! X-Frame-Options
